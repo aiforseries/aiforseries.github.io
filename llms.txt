@@ -98,6 +98,8 @@ AI as a tutor, not an answer machine. Study plans that survive a bad week, revis
 - [Free prompt library](https://aiforseries.github.io/prompts/): 100 copy-ready prompts from the books, 20 per book, each with when to use it and a check, CC BY 4.0 (also on GitHub: https://github.com/aiforseries/ai-prompts-for-audit-and-finance)
 - [AI for CAs site, with its own llms.txt](https://aiforseries.github.io/ai-for-cas/llms.txt)
 - [Author page on Amazon](https://www.amazon.com/author/chandan-gupta)
+- [Free 3-check card and 20 task recipes](https://aiforseries.github.io/free/): a free 11-page PDF with three checks for any AI prompt, and 20 everyday tasks with a better prompt and what to check.
+- [Portfolio](https://aiforseries.github.io/portfolio/): the audit and finance tools Chandan Gupta has designed and built for his own audit work.
 
 ## Ditto's Desk (hands-on tools, run in the browser)
 - [Ditto's Desk](https://aiforseries.github.io/lab/): five one-minute tools for finance work: brief an AI like a junior, check what is safe to paste, match counts and totals, write a safe brief for an AI agent, and spot Ditto's mistake. Nothing typed leaves the browser.
