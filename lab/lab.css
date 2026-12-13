@@ -1,4 +1,4 @@
-/* Gyaani's Desk (/lab/): the site's base look plus the clay pieces shared by the lab tools. No web fonts, no external files. */
+/* Ditto's Desk (/lab/): the site's base look plus the clay pieces shared by the lab tools. No web fonts, no external files. */
 :root{--ink:#1d1a1a;--muted:#5f5757;--accent:#7A1A2B;--accent2:#5e1220;--gold:#e9b949;--soft:#f7f1ec;--line:#e6dbd2;
 --bg:#fffdfa;--good:#1d6b35;--bad:#a3141f;--sans:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif;
 --clay:#f4e6d4;--clay2:#ead6bd;--paper:#fff8ec;--ok:#2e8b57;--no:#c0392b;--amber:#c98a12;
@@ -130,44 +130,29 @@ background:conic-gradient(var(--dc,var(--no)) calc(var(--p)*1%),#efe4d8 0);box-s
 font:14.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#2a1d1f;max-height:none;overflow-wrap:anywhere}
 .copied{font:700 14px var(--sans);color:var(--good)}
 
-/* gyaani-tips foot */
+/* ditto-tips foot */
 .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:14px 0 0}
 .method li{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px #eadfd5,0 6px 16px #7a1a2b12;font:15px/1.45 var(--sans);color:var(--muted)}
 .method b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:2px}
 
-/* ---------- the layered Gyaani head (same sprites and geometry as the homepage hero) ---------- */
-.gy{position:absolute;z-index:2;aspect-ratio:386/516;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 10% 10%}
+/* ---------- Ditto at the desk ---------- */
+.gy{position:absolute;z-index:2;aspect-ratio:578/502;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 10% 10%}
 .gy span,.gy img{position:absolute;display:block;max-width:none}.gy [hidden]{display:none!important}
 .gy-tilt,.gy-hop,.gy-breathe{inset:0;transform-origin:50% 100%}
 .gy-tilt{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .gy-head{left:0;top:0;width:100%;height:100%}
-.gy-ant{left:38.86%;top:0;width:23.32%;height:20.35%;transform-origin:50% 95%}
-.gy-eye{overflow:hidden;border-radius:50%}
-.gy-el{left:22.02%;top:33.33%;width:25.39%;height:15.5%}
-.gy-er{left:55.44%;top:33.14%;width:24.61%;height:16.28%}
-.gy-eye img{width:39.8%;height:auto;aspect-ratio:1}
-.gy-el img{left:41.2%;top:44.25%;width:39.8%}
-.gy-er img{left:12.6%;top:43.6%;width:41.05%}
-.gy-m,.gy-blink{visibility:hidden}
-.gy-m{left:30.57%;top:54.65%;width:39.9%;height:21.32%}
-.gy-blink{left:16.06%;top:29.07%;width:70.47%;height:27.52%}
-.gy[data-m="1"] [data-m="1"],.gy[data-m="2"] [data-m="2"],.gy[data-m="3"] [data-m="3"],.gy[data-m="4"] [data-m="4"],.gy.blink .gy-blink{visibility:visible}
 .gy-fx{z-index:3;right:-6%;top:6%;width:26%;height:auto;pointer-events:none}
 .gy:focus-visible{outline:3px solid #FFD875;outline-offset:3px}
 
 @media (prefers-reduced-motion:no-preference){
 .gy-breathe{animation:gy-breathe 3.4s ease-in-out infinite}
-.gy-ant{animation:gy-sway 2.9s ease-in-out infinite}
 .gy.hop .gy-hop{animation:gy-hop .72s cubic-bezier(.3,.7,.4,1)}
-.gy.hop .gy-ant{animation:gy-boing .9s cubic-bezier(.3,.7,.4,1)}
 .pop{animation:gy-pop .5s cubic-bezier(.3,1.6,.5,1)}
 .bump{animation:gy-bump .72s cubic-bezier(.3,.7,.4,1)}
 .bubble.pop,.bub-pop{animation:gy-bub .35s cubic-bezier(.3,1.5,.5,1)}
 .stage .pose.bump{animation:gy-bumpx .72s cubic-bezier(.3,.7,.4,1)}
 .checks li.flip{animation:ck-flip .45s cubic-bezier(.3,1.5,.5,1)}}
 @keyframes gy-breathe{0%,100%{transform:none}50%{transform:translateY(-1.2%) scaleY(1.012)}}
-@keyframes gy-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes gy-boing{0%{transform:rotate(0)}25%{transform:rotate(-16deg)}45%{transform:rotate(12deg)}65%{transform:rotate(-7deg)}82%{transform:rotate(3deg)}100%{transform:rotate(0)}}
 @keyframes gy-hop{0%{transform:none}14%{transform:scale(1.07,.9)}38%{transform:translateY(-11%) scale(.95,1.06)}62%{transform:translateY(0) scale(1.06,.92)}78%{transform:scale(.98,1.03)}100%{transform:none}}
 @keyframes gy-bump{0%{transform:none}14%{transform:scale(1.07,.9)}38%{transform:translateY(-11%) scale(.95,1.06)}62%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
 @keyframes gy-bumpx{0%{transform:translateX(-50%)}14%{transform:translateX(-50%) scale(1.07,.9)}38%{transform:translateX(-50%) translateY(-11%) scale(.95,1.06)}62%{transform:translateX(-50%) scale(1.06,.92)}100%{transform:translateX(-50%)}}
@@ -191,7 +176,6 @@ background-size:160px,auto;border-top:3px solid #e3a56a;box-shadow:0 -6px 18px #
 .desk-top::before{content:"";position:absolute;left:0;right:0;top:13%;height:3px;background:#7d4520;opacity:.45}
 .desk-top img{position:absolute;height:auto;filter:drop-shadow(0 6px 4px #0004)}
 .d-chai{left:7%;bottom:74%;width:8.5%}.d-files{right:5%;bottom:70%;width:11.5%}
-.d-lap{left:17%;bottom:72%;width:20%;transform:rotate(-4deg)}
 .desk .plate{left:50%;bottom:auto;top:36%;transform:translateX(-36%);font-size:14px;padding:7px 14px 6px}
 .desk .plate small{display:block;font:600 10px var(--sans);letter-spacing:.8px;color:#e9dccd}
 .tools-sec{padding:46px 0 54px}
@@ -213,7 +197,7 @@ box-shadow:inset 0 -26px 0 var(--tf,#e3b978),inset 0 2px 0 #fff6}
 .th-brief{--tb:#f6dca8;--tf:#e7bd73}.th-brief .t-a{left:22%;width:17%;transform:rotate(-10deg)}
 .th-safe{--tb:#cfe7d6;--tf:#9fcdae}.th-safe .t-a{left:15%;width:30%;transform:rotate(8deg)}.th-safe .t-fx{left:79%;width:7%}
 .th-count{--tb:#d6e3f3;--tf:#a9c0e0}.th-count .t-a{left:12%;width:20%}.th-count .t-b{left:33%;width:14%}.th-count .t-g{left:60%}
-.th-agent{--tb:#e9d9f1;--tf:#c8aed8}.th-agent .t-b{left:9%;width:15%}.th-agent .t-a{left:30%;width:24%;bottom:7%}.th-agent .t-g{height:74%;left:60%}.th-agent .t-fx{left:57%;top:4%;width:16%}
+.th-agent{--tb:#e9d9f1;--tf:#c8aed8}.th-agent .t-b{left:9%;width:15%;bottom:10%}.th-agent .t-a{left:30%;width:24%;bottom:7%}.th-agent .t-g{height:74%;left:60%}.th-agent .t-fx{left:57%;top:4%;width:16%}
 .th-game .t-scene{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
 .t-body{display:flex;flex-direction:column;gap:4px;padding:14px 20px 18px;flex:1}
 .t-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 12.5px var(--sans);color:var(--muted)}

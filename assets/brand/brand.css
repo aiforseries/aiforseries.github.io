@@ -99,9 +99,9 @@ h1.aif-h1{font-family:var(--sans)!important;font-weight:750!important;letter-spa
 font-size:clamp(1.2rem,4.6vw,1.7rem)!important;line-height:1.25!important;margin:.2em 0 .5em!important;max-width:26em;text-wrap:balance}
 h1.aif-h1 .w{animation:none!important}
 
-/* ---- Watch & learn hero: a phone playing the loop, Gyaani peeking over it ---- */
+/* ---- Watch & learn hero: a phone playing the loop, Ditto peeking over it ---- */
 .hphone{position:relative;width:min(232px,60vw);margin:92px auto 0;justify-self:center}
-.hp-peek{position:absolute;z-index:2;left:50%;top:-88px;width:108px;height:auto;transform:translateX(-50%);filter:drop-shadow(0 6px 6px #0006)}
+.hp-peek{position:absolute;z-index:2;left:50%;top:-71px;width:108px;height:auto;transform:translateX(-50%);filter:drop-shadow(0 6px 6px #0006)}
 .hp-frame{position:relative;z-index:1;border-radius:34px;padding:9px;background:linear-gradient(160deg,#3a1a22,#170a0e);box-shadow:0 0 0 2px #ffffff1f inset,0 26px 50px #0009,0 0 0 1px #0006}
 .hp-vid{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:26px;background:#2a1d1f}
 .hp-go{position:absolute;z-index:3;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;min-height:44px!important;padding:0 18px!important;font-size:15px!important}

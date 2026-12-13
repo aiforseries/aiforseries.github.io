@@ -7,9 +7,9 @@
 <link rel="canonical" href="https://aiforseries.github.io/lab/safe-paste/">
 <meta property="og:type" content="website"><meta property="og:title" content="Safe to paste? Check data before it goes to an AI chat">
 <meta property="og:description" content="Find the PANs, GSTINs, account numbers and names in what you were about to paste, and get the safe version: only the column headings, with a ready prompt. Nothing leaves your browser.">
-<meta property="og:url" content="https://aiforseries.github.io/lab/safe-paste/"><meta property="og:site_name" content="The AI For Series"><meta property="og:image" content="https://aiforseries.github.io/og-gyaani.jpg">
+<meta property="og:url" content="https://aiforseries.github.io/lab/safe-paste/"><meta property="og:site_name" content="The AI For Series"><meta property="og:image" content="https://aiforseries.github.io/og-ditto.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="https://aiforseries.github.io/favicon.ico" sizes="48x48"><link rel="icon" href="https://aiforseries.github.io/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://aiforseries.github.io/apple-touch-icon.png"><link rel="manifest" href="https://aiforseries.github.io/site.webmanifest"><meta name="theme-color" content="#7A1A2B"><link rel="alternate" type="text/plain" title="llms.txt" href="https://aiforseries.github.io/llms.txt">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#7A1A2B"><link rel="alternate" type="text/plain" title="llms.txt" href="https://aiforseries.github.io/llms.txt">
 <style>
 :root{--ink:#1d1a1a;--muted:#5f5757;--accent:#7A1A2B;--accent2:#5e1220;--gold:#e9b949;--soft:#f7f1ec;--line:#e6dbd2;
 --bg:#fffdfa;--good:#1d6b35;--bad:#a3141f;--sans:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
@@ -85,7 +85,7 @@ font:14px/1.55 var(--mono);color:var(--ink);tab-size:4;white-space:pre;overflow:
 .note{font:13.5px/1.5 var(--sans);color:var(--muted);margin:8px 0 0}
 .note.samp{background:#fff4d6;border-radius:10px;padding:8px 12px;color:#5a4410}
 
-/* Gyaani's desk */
+/* Ditto's desk */
 .desk{overflow:hidden;scroll-margin-top:124px}
 .stage{position:relative;aspect-ratio:16/11;overflow:hidden;background:#8bab3f;isolation:isolate;border-bottom:6px solid var(--clay)}
 .stage .set{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -97,31 +97,13 @@ background-size:160px,auto;border-top:3px solid #e3a56a;box-shadow:0 -6px 18px #
 .bub{position:absolute;z-index:5;left:4%;top:7%;max-width:48%;margin:0;padding:10px 13px;background:var(--paper);color:#2a1d1f;border-radius:18px;
 font:700 15px/1.3 var(--sans);box-shadow:inset 0 -4px 0 #ecdcc4,0 10px 22px #0004;min-height:3.3em;display:flex;align-items:center}
 .bub::after{content:"";position:absolute;right:-9px;bottom:14px;width:26px;height:20px;background:var(--paper);clip-path:polygon(0 0,100% 70%,30% 100%)}
-.gy{position:absolute;z-index:3;left:70%;bottom:8%;width:39%;aspect-ratio:386/516;transform:translateX(-50%)}
+.gy{position:absolute;z-index:3;left:70%;bottom:8%;width:39%;aspect-ratio:578/502;transform:translateX(-50%)}
 .gy span,.gy img{position:absolute;display:block}
 .gy-tilt,.gy-hop,.gy-breathe{inset:0;transform-origin:50% 100%}
 .gy-head{left:0;top:0;width:100%;height:100%}
-.gy-ant{left:38.86%;top:0;width:23.32%;height:20.35%;transform-origin:50% 95%}
-.gy-eye{overflow:hidden;border-radius:50%}
-.gy-el{left:22.02%;top:33.33%;width:25.39%;height:15.5%}
-.gy-er{left:55.44%;top:33.14%;width:24.61%;height:16.28%}
-.gy-eye img{width:39.8%;height:auto;aspect-ratio:1;transition:left .35s,top .35s}
-.gy-el img{left:41.2%;top:44.25%;width:39.8%}
-.gy-er img{left:12.6%;top:43.6%;width:41.05%}
-.gy-m,.gy-blink{visibility:hidden}
-.gy-m{left:30.57%;top:54.65%;width:39.9%;height:21.32%}
-.gy-blink{left:16.06%;top:29.07%;width:70.47%;height:27.52%}
-.gy[data-m="1"] [data-m="1"],.gy[data-m="2"] [data-m="2"],.gy[data-m="3"] [data-m="3"],.gy[data-m="4"] [data-m="4"],.gy.blink .gy-blink{visibility:visible}
-.gy-hand{width:46%;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 4px 5px #0005)}
-.gy-hl{left:4%;top:32%;transform:translateY(140%) rotate(165deg)}
-.gy-hr{left:50%;top:32%;transform:translateY(140%) rotate(-165deg)}
-.cheer{position:absolute;z-index:3;left:68%;bottom:9%;height:80%;width:auto;max-width:none;transform:translateX(-50%) scale(.6);opacity:0;transform-origin:50% 100%;transition:opacity .2s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.cheer{position:absolute;z-index:3;left:68%;bottom:9%;height:62%;width:auto;max-width:none;transform:translateX(-50%) scale(.6);opacity:0;transform-origin:50% 100%;transition:opacity .2s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .fx{position:absolute;z-index:5;right:3%;top:8%;width:17%;opacity:0;transform:scale(.3) rotate(-20deg);transition:opacity .2s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .stage[data-fx="sweat"] .fx-sweat,.stage[data-fx="bang"] .fx-bang,.stage[data-fx="bulb"] .fx-bulb,.stage[data-fx="star"] .fx-star{opacity:1;transform:none}
-.stage[data-s="lots"] .gy-hand{opacity:1}
-.stage[data-s="lots"] .gy-hl{transform:rotate(160deg)}.stage[data-s="lots"] .gy-hr{transform:rotate(-160deg)}
-.stage[data-s="lots"] .gy-blink{visibility:visible}
-.stage[data-s="some"] .gy-el img{top:62%;left:18%}.stage[data-s="some"] .gy-er img{top:62%;left:5%}
 .stage[data-s="cheer"] .gy{opacity:0}.stage[data-s="cheer"] .cheer{opacity:1;transform:translateX(-50%)}
 .gy{transition:opacity .2s}
 .talk{padding:14px 18px 18px}
@@ -211,7 +193,6 @@ padding:14px 16px;margin:1.6em 0;text-decoration:none;color:var(--ink)}
 .chips{gap:6px}.chips li{font-size:13px;padding:4px 10px 4px 9px}.chips b{font-size:15px}.ok-band img{width:64px}}
 @media (prefers-reduced-motion:no-preference){
 .gy-breathe{animation:gy-breathe 3.4s ease-in-out infinite}
-.gy-ant{animation:gy-sway 2.9s ease-in-out infinite}
 .gy.hop .gy-hop{animation:gy-hop .72s cubic-bezier(.3,.7,.4,1)}
 .stage[data-s="lots"] .gy-tilt{animation:gy-shiver .18s linear 6}
 .stage[data-fx="sweat"] .fx-sweat{animation:gy-drip 1.6s ease-in-out infinite}
@@ -220,7 +201,6 @@ padding:14px 16px;margin:1.6em 0;text-decoration:none;color:var(--ink)}
 .chips li{animation:gy-bub .35s cubic-bezier(.3,1.5,.5,1) backwards}
 }
 @keyframes gy-breathe{0%,100%{transform:none}50%{transform:translateY(-1.2%) scaleY(1.012)}}
-@keyframes gy-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes gy-hop{0%{transform:none}14%{transform:scale(1.07,.9)}38%{transform:translateY(-11%) scale(.95,1.06)}62%{transform:translateY(0) scale(1.06,.92)}78%{transform:scale(.98,1.03)}100%{transform:none}}
 @keyframes gy-shiver{0%,100%{transform:none}25%{transform:translateX(-1.5%) rotate(-1deg)}75%{transform:translateX(1.5%) rotate(1deg)}}
 @keyframes gy-drip{0%,100%{transform:none}50%{transform:translateY(10%)}}
@@ -229,7 +209,7 @@ padding:14px 16px;margin:1.6em 0;text-decoration:none;color:var(--ink)}
 @media print{.top,footer,.desk,.tabs,.inp{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Safe to paste?", "url": "https://aiforseries.github.io/lab/safe-paste/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Checks pasted text or a CSV for PANs, GSTINs, Aadhaar-like numbers, IFSCs, account numbers, emails, phone numbers, names, amounts and dates, entirely in the browser. Gives a masked copy and a headings-only prompt for an AI.", "publisher": {"@type": "Organization", "name": "The AI For Series", "url": "https://aiforseries.github.io/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The AI For Series", "item": "https://aiforseries.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Gyaani's Desk", "item": "https://aiforseries.github.io/lab/"}, {"@type": "ListItem", "position": 3, "name": "Safe to paste?", "item": "https://aiforseries.github.io/lab/safe-paste/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The AI For Series", "item": "https://aiforseries.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ditto's Desk", "item": "https://aiforseries.github.io/lab/"}, {"@type": "ListItem", "position": 3, "name": "Safe to paste?", "item": "https://aiforseries.github.io/lab/safe-paste/"}]}</script>
 <style id="menu-css">/*menu*/.mtog{display:none}
 @media (max-width:700px){.top .wrap{flex-wrap:wrap;gap:0 8px;min-height:56px}.brand{font-size:15px;gap:8px;min-width:0}
 .mtog{display:block;order:3;border:0;padding:0}.mtog~nav{order:2}
@@ -248,17 +228,17 @@ font:700 14px var(--sans);color:var(--ink);background:#fff;cursor:pointer;-webki
 /*/menu*/</style><link rel="stylesheet" href="/lab/desk.css"></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="https://aiforseries.github.io/"><svg class="mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#7A1A2B"/><text x="20" y="24" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="800" fill="#fff">AI</text><rect x="9" y="28.5" width="22" height="2.2" rx="1" fill="#e9b949"/><rect x="9" y="32.2" width="22" height="2.2" rx="1" fill="#e9b949"/></svg><span>The AI For Series</span></a>
 <details class="mtog"><summary>Menu</summary></details>
-<nav aria-label="Main"><a href="https://aiforseries.github.io/skits/">Watch &amp; learn</a><a href="https://aiforseries.github.io/lab/" class="on">Gyaani’s Desk</a><a href="https://aiforseries.github.io/prompts/">Free prompts</a>
+<nav aria-label="Main"><a href="https://aiforseries.github.io/skits/">Watch &amp; learn</a><a href="https://aiforseries.github.io/lab/" class="on">Ditto’s Desk</a><a href="https://aiforseries.github.io/prompts/">Free prompts</a>
 <a href="https://aiforseries.github.io/#books">Books</a><a href="https://aiforseries.github.io/guides/">Free guides</a><a href="https://aiforseries.github.io/#about">About</a><a class="buy" href="https://play.google.com/store/books/details?id=UogmEgAAQBAJ">Free book →</a></nav></div></header>
 <main id="main">
 <section class="lh" aria-labelledby="h1"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="https://aiforseries.github.io/">The AI For Series</a> › <a href="https://aiforseries.github.io/lab/">Gyaani’s Desk</a> › Safe to paste?</nav>
-<p class="kick">Gyaani’s Desk · Before you paste</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://aiforseries.github.io/">The AI For Series</a> › <a href="https://aiforseries.github.io/lab/">Ditto’s Desk</a> › Safe to paste?</nav>
+<p class="kick">Ditto’s Desk · Before you paste</p>
 <h1 id="h1">Safe to <em>paste?</em></h1>
 <p class="lh-sub">Paste a ledger, a bank statement or an email you were about to give an AI chat. See the PANs, account numbers and names it would get, and the safe thing to give it instead: only the column headings.</p>
 <p class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Nothing you paste leaves your browser. There is no server.</b>
 <span>No uploads, no analytics, no cookies. This page is locked so it cannot send data anywhere. Try it with your Wi-Fi off.</span></span></p>
-<!--gd-art--><span class="gd-art gd-safe" aria-hidden="true"><img class="gd-a" src="/lab/assets/envelope.webp" width="188" height="139" alt=""><img class="gd-g" src="/assets/gyaani/pose-04.webp" width="213" height="402" alt=""><img class="gd-fx" src="/assets/gyaani/fx-bang.webp" width="82" height="160" alt=""><span class="gd-tag">Paste or not?</span></span><!--/gd-art-->
+<!--gd-art--><span class="gd-art gd-safe" aria-hidden="true"><img class="gd-a" src="/lab/assets/envelope.webp" width="188" height="139" alt=""><img class="gd-g" src="/assets/ditto/think.webp" width="568" height="492" alt=""><img class="gd-fx" src="/assets/ditto/fx-bang.webp" width="82" height="160" alt=""><span class="gd-tag">Paste or not?</span></span><!--/gd-art-->
 </div></section>
 
 <div class="wrap">
@@ -276,31 +256,21 @@ Paste here, or drop a CSV file on this box."></textarea><div class="over" aria-h
 
 <section class="card desk" aria-labelledby="vt">
 <div class="stage" id="stage" data-s="idle" aria-hidden="true">
-<img class="set" src="/assets/gyaani/stage-office.webp" width="640" height="571" alt="">
+<img class="set" src="/assets/ditto/scene-office.webp" width="554" height="512" alt="">
 <p class="bub" id="bub">Paste kuch bhi. Main sirf dekhunga, bhejunga kuch nahi.</p>
 <div class="gy" id="gy"><span class="gy-tilt"><span class="gy-hop"><span class="gy-breathe">
-<img class="gy-head" src="/assets/gyaani/g-head.webp" width="386" height="516" alt="">
-<img class="gy-ant" src="/assets/gyaani/g-antenna.webp" width="90" height="105" alt="">
-<span class="gy-eye gy-el"><img src="/assets/gyaani/g-pupil.webp" width="39" height="39" alt=""></span>
-<span class="gy-eye gy-er"><img src="/assets/gyaani/g-pupil.webp" width="39" height="39" alt=""></span>
-<img class="gy-m" data-m="1" src="/assets/gyaani/g-m1.webp" width="154" height="110" alt="">
-<img class="gy-m" data-m="2" src="/assets/gyaani/g-m2.webp" width="154" height="110" alt="">
-<img class="gy-m" data-m="3" src="/assets/gyaani/g-m3.webp" width="154" height="110" alt="">
-<img class="gy-m" data-m="4" src="/assets/gyaani/g-m4.webp" width="154" height="110" alt="">
-<img class="gy-blink" src="/assets/gyaani/g-blink.webp" width="272" height="142" alt="">
-<img class="gy-hand gy-hl" src="/lab/assets/safe-paste/hand-l.webp" width="72" height="47" alt="">
-<img class="gy-hand gy-hr" src="/lab/assets/safe-paste/hand-r.webp" width="70" height="47" alt="">
+<img class="gy-head" src="/assets/ditto/hero.webp" width="578" height="502" alt="">
 </span></span></span></div>
-<img class="cheer" src="/assets/gyaani/pose-03.webp" width="299" height="402" alt="">
-<img class="fx fx-sweat" src="/assets/gyaani/fx-sweat.webp" width="160" height="158" alt="">
-<img class="fx fx-bang" src="/assets/gyaani/fx-bang.webp" width="82" height="160" alt="">
-<img class="fx fx-bulb" src="/assets/gyaani/fx-bulb.webp" width="85" height="160" alt="">
-<img class="fx fx-star" src="/assets/gyaani/fx-star.webp" width="159" height="160" alt="">
-<div class="dk"><img class="files" src="/assets/gyaani/prop-files.webp" width="219" height="371" alt=""><img class="chai" src="/assets/gyaani/prop-chai.webp" width="150" height="201" alt=""></div>
+<img class="cheer" src="/assets/ditto/cheer.webp" width="720" height="666" alt="">
+<img class="fx fx-sweat" src="/assets/ditto/fx-sweat.webp" width="160" height="158" alt="">
+<img class="fx fx-bang" src="/assets/ditto/fx-bang.webp" width="82" height="160" alt="">
+<img class="fx fx-bulb" src="/assets/ditto/fx-bulb.webp" width="85" height="160" alt="">
+<img class="fx fx-star" src="/assets/ditto/fx-star.webp" width="159" height="160" alt="">
+<div class="dk"><img class="files" src="/assets/ditto/prop-files.webp" width="219" height="371" alt=""><img class="chai" src="/assets/ditto/prop-chai.webp" width="150" height="201" alt=""></div>
 </div>
 <div class="talk">
 <h2 class="vt" id="vt">Nothing pasted yet</h2>
-<p class="vs" id="vs">Paste some rows or try the sample. Gyaani will tell you what an AI chat would see.</p>
+<p class="vs" id="vs">Paste some rows or try the sample. Ditto will tell you what an AI chat would see.</p>
 <ul class="chips" id="chips" aria-label="What was found"></ul>
 </div>
 <p class="vh" id="live" role="status" aria-live="polite"></p>
@@ -326,7 +296,7 @@ Paste here, or drop a CSV file on this box."></textarea><div class="over" aria-h
 <details class="key" id="key"><summary>The key: which token is which (keep this on your computer)</summary><div id="key-view"></div></details>
 </div>
 <div class="pane" role="tabpanel" id="p-hd" aria-labelledby="tab-hd" tabindex="0" hidden>
-<div class="ok-band" id="ok-band" hidden><img class="g" src="/assets/gyaani/pose-03.webp" width="299" height="402" alt=""><img class="st" src="/assets/gyaani/fx-star.webp" width="159" height="160" alt=""><div><b>Sirf headings? Shabaash!</b><span>This is the safe thing to give an AI: the shape of your file, not its contents.</span></div></div>
+<div class="ok-band" id="ok-band" hidden><img class="g" src="/assets/ditto/cheer.webp" width="720" height="666" alt=""><img class="st" src="/assets/ditto/fx-star.webp" width="159" height="160" alt=""><div><b>Sirf headings? Shabaash!</b><span>This is the safe thing to give an AI: the shape of your file, not its contents.</span></div></div>
 <div id="hd-view"><p class="empty">The headings appear here.</p></div>
 </div>
 </section>
@@ -336,7 +306,7 @@ Paste here, or drop a CSV file on this box."></textarea><div class="over" aria-h
 <ol class="steps"><li><b>Look before you paste</b>Anything in a chat box goes to the AI company’s servers. Ledgers, statements and emails are full of PANs, account numbers and names.</li>
 <li><b>Give only the headings</b>Date, Party Name, PAN, Amount. That is all the AI needs to write a script for your file. Not one data row.</li>
 <li><b>Run it on your computer</b>The script reads the real file on your laptop and prints only counts and totals. Check rows in equal rows out, and that the totals agree.</li></ol>
-<a class="ep" href="https://aiforseries.github.io/clay/ep2/"><img src="/assets/gyaani/pose-02.webp" width="214" height="412" alt="" loading="lazy" style="width:auto;height:96px;justify-self:center"><div><small>Bhasad &amp; Associates · Episode 2</small><strong>Poora ledger: keep company data out of the chat</strong><span>The skit, and the one-line prompt to add to any request that touches company data.</span></div></a>
+<a class="ep" href="https://aiforseries.github.io/clay/ep11/"><img src="/assets/ditto/hero.webp" width="578" height="502" alt="" loading="lazy" style="width:auto;height:96px;justify-self:center"><div><small>Bhasad &amp; Associates · Episode 11</small><strong>Poora ledger: keep company data out of the chat</strong><span>The skit, and the one-line prompt to add to any request that touches company data.</span></div></a>
 <h2>What it looks for</h2>
 <ul class="look"><li><b>PAN</b>: five letters, four digits, one letter (AAAAA9999A)</li><li><b>GSTIN</b>: the 15-character pattern (state code, PAN, entity, Z, check)</li>
 <li><b>Aadhaar-like numbers</b>: 12 digits in groups of four, or 12 digits that pass the Aadhaar check digit</li><li><b>IFSC</b>: four letters, a zero, six letters or digits</li>
@@ -347,10 +317,10 @@ Paste here, or drop a CSV file on this box."></textarea><div class="over" aria-h
 </div>
 <!--gd-end--><section class="gd-end" aria-labelledby="gd-learn-h"><div class="wrap gd-endw">
 <div class="gd-learn"><a class="gd-cover" href="https://aiforseries.github.io/ai-for-tax-practitioners/" tabindex="-1" aria-hidden="true"><img src="/covers/ai-for-tax-practitioners.jpg" width="150" height="240" alt="" loading="lazy"></a><div><p class="gd-k">Learn the full method</p><h2 id="gd-learn-h">AI for Tax Practitioners</h2><p>Keeping client data in the office while AI takes the high-volume work: GSTR-1, 2B and 3B checks across many clients, ITR season and TDS returns.</p><p class="gd-acts"><a class="gd-btn" href="https://aiforseries.github.io/ai-for-tax-practitioners/">See the book <span aria-hidden="true">→</span></a><span class="gd-also">Studying for CA? The same habit in <a href="https://aiforseries.github.io/ai-for-ca-students/">AI for CA Students</a></span></p></div></div>
-<nav class="gd-next" aria-labelledby="gd-next-h"><h2 id="gd-next-h">More at Gyaani’s Desk</h2><ul class="gd-tools"><li><a href="/lab/brief/"><span class="gd-art gd-brief" aria-hidden="true"><img class="gd-a" src="/lab/assets/paper.webp" width="116" height="160" alt="" loading="lazy"><img class="gd-g" src="/assets/gyaani/pose-02.webp" width="214" height="412" alt="" loading="lazy"><img class="gd-fx" src="/assets/gyaani/fx-bulb.webp" width="85" height="160" alt="" loading="lazy"><span class="gd-tag">6 checks</span></span><span><strong>Brief Gyaani</strong><span class="t">Score how you ask an AI for finance work.</span></span></a></li><li><a href="/lab/count-check/"><span class="gd-art gd-count" aria-hidden="true"><img class="gd-a" src="/lab/assets/calc.webp" width="188" height="240" alt="" loading="lazy"><img class="gd-b" src="/assets/gyaani/prop-files.webp" width="219" height="371" alt="" loading="lazy"><img class="gd-g" src="/assets/gyaani/pose-05.webp" width="259" height="407" alt="" loading="lazy"><span class="gd-tag">In = out</span></span><span><strong>Jitna andar, utna bahar</strong><span class="t">Rows in, rows out, totals that tie.</span></span></a></li><li><a href="/lab/agent/"><span class="gd-art gd-agent" aria-hidden="true"><img class="gd-b" src="/lab/assets/cabinet.webp" width="144" height="240" alt="" loading="lazy"><img class="gd-a" src="/lab/assets/box.webp" width="242" height="240" alt="" loading="lazy"><img class="gd-g" src="/lab/assets/gy-sit.webp" width="131" height="240" alt="" loading="lazy"><img class="gd-fx" src="/assets/gyaani/fx-halo.webp" width="160" height="87" alt="" loading="lazy"><span class="gd-tag">8 guardrails</span></span><span><strong>Agent brief builder</strong><span class="t">Guardrails for an AI agent that works on your files.</span></span></a></li></ul><p class="gd-all"><a href="/lab/">All the desk tools, and the game <span aria-hidden="true">→</span></a></p></nav>
+<nav class="gd-next" aria-labelledby="gd-next-h"><h2 id="gd-next-h">More at Ditto’s Desk</h2><ul class="gd-tools"><li><a href="/lab/brief/"><span class="gd-art gd-brief" aria-hidden="true"><img class="gd-a" src="/lab/assets/paper.webp" width="116" height="160" alt="" loading="lazy"><img class="gd-g" src="/assets/ditto/hero.webp" width="578" height="502" alt="" loading="lazy"><img class="gd-fx" src="/assets/ditto/fx-bulb.webp" width="85" height="160" alt="" loading="lazy"><span class="gd-tag">6 checks</span></span><span><strong>Brief Ditto</strong><span class="t">Score how you ask an AI for finance work.</span></span></a></li><li><a href="/lab/count-check/"><span class="gd-art gd-count" aria-hidden="true"><img class="gd-a" src="/lab/assets/calc.webp" width="188" height="240" alt="" loading="lazy"><img class="gd-b" src="/assets/ditto/prop-files.webp" width="219" height="371" alt="" loading="lazy"><img class="gd-g" src="/assets/ditto/point.webp" width="850" height="587" alt="" loading="lazy"><span class="gd-tag">In = out</span></span><span><strong>Jitna andar, utna bahar</strong><span class="t">Rows in, rows out, totals that tie.</span></span></a></li><li><a href="/lab/agent/"><span class="gd-art gd-agent" aria-hidden="true"><img class="gd-b" src="/lab/assets/cabinet.webp" width="144" height="240" alt="" loading="lazy"><img class="gd-a" src="/lab/assets/box.webp" width="242" height="240" alt="" loading="lazy"><img class="gd-g" src="/assets/ditto/hero.webp" width="578" height="502" alt="" loading="lazy"><img class="gd-fx" src="/assets/ditto/fx-halo.webp" width="160" height="87" alt="" loading="lazy"><span class="gd-tag">8 guardrails</span></span><span><strong>Agent brief builder</strong><span class="t">Guardrails for an AI agent that works on your files.</span></span></a></li></ul><p class="gd-all"><a href="/lab/">All the desk tools, and the game <span aria-hidden="true">→</span></a></p></nav>
 </div></section><!--/gd-end-->
 </main><footer><div class="wrap"><nav class="grid" aria-label="Footer"><div><h4>Books</h4><ul><li><a href="https://aiforseries.github.io/which-ai-which-plan/">Which AI, Which Plan? (free)</a></li><li><a href="https://aiforseries.github.io/ai-for-cas/">AI for CAs</a></li><li><a href="https://aiforseries.github.io/ai-for-internal-auditors/">AI for Internal Auditors</a></li><li><a href="https://aiforseries.github.io/excel-ai-for-finance/">Excel + AI for Finance Teams</a></li><li><a href="https://aiforseries.github.io/ai-for-tax-practitioners/">AI for Tax Practitioners</a></li><li><a href="https://aiforseries.github.io/ai-for-ca-students/">AI for CA Students</a></li></ul></div>
-<div><h4>Gyaani’s Desk</h4><ul><li><a href="https://aiforseries.github.io/lab/">All the desk tools</a></li><li><a href="https://aiforseries.github.io/lab/safe-paste/">Safe to paste?</a></li><li><a href="https://aiforseries.github.io/lab/count-check/">Jitna andar, utna bahar</a></li></ul></div>
+<div><h4>Ditto’s Desk</h4><ul><li><a href="https://aiforseries.github.io/lab/">All the desk tools</a></li><li><a href="https://aiforseries.github.io/lab/safe-paste/">Safe to paste?</a></li><li><a href="https://aiforseries.github.io/lab/count-check/">Jitna andar, utna bahar</a></li></ul></div>
 <div><h4>Bhasad &amp; Associates</h4><ul><li><a href="https://aiforseries.github.io/clay/">All episodes and prompts</a></li><li>Instagram and YouTube: @theaiforseries</li></ul></div>
 <div><h4>Free</h4><ul><li><a href="https://aiforseries.github.io/prompts/">Free prompt library</a></li><li><a href="https://aiforseries.github.io/guides/">Free guides</a></li><li><a href="https://aiforseries.github.io/tools/form-3cd-to-form-26-crosswalk.html">Form 3CD to Form 26 crosswalk</a></li></ul></div></nav>
 <p class="legal">Educational, not professional advice. Pattern checks can miss things; you remain responsible for what you share.<br>

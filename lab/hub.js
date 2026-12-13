@@ -1,9 +1,9 @@
-/* Gyaani's Desk hub: Gyaani greets you at his desk. */
+/* Ditto's Desk hub: Ditto greets you at the desk. */
 (function () {
   'use strict';
   var gy = document.getElementById('gy');
-  if (!gy || !window.Gyaani) return;
-  Gyaani.mount(gy, {
+  if (!gy || !window.Ditto) return;
+  Ditto.mount(gy, {
     bubble: document.getElementById('hub-say'), live: document.getElementById('hub-live'),
     lines: [
       ['Brief do: kya, kahan, kaunsa rule, kya wapas chahiye, aur check kaise karoge.', 'bulb'],
