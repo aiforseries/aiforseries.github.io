@@ -1,11 +1,11 @@
-/* "Make my card": a 1080x1350 share image of a result (clay style, Gyaani, the score, the site name; never anything the visitor typed).
+/* "Make my card": a 1080x1350 share image of a result (Ditto, the score, the site name; never anything the visitor typed).
    Drawn on a canvas in the browser. Download or share it from the device; nothing is uploaded. Used by /lab/ tools and the homepage game.
-   GyaaniCard.open(opts, opener)   opts: {kicker, head, score, sub, line, pose:'01'..'06' or src, fx, habit, file}
-   GyaaniCard.make(opts) -> Promise<canvas>   GyaaniCard.blob(opts) -> Promise<Blob> */
+   DittoCard.open(opts, opener)   opts: {kicker, head, score, sub, line, pose name or src, fx, habit, file}
+   DittoCard.make(opts) -> Promise<canvas>   DittoCard.blob(opts) -> Promise<Blob> */
 (function () {
   'use strict';
-  if (window.GyaaniCard) return;
-  var A = '/assets/gyaani/', W = 1080, H = 1350;
+  if (window.DittoCard) return;
+  var A = '/assets/ditto/', W = 1080, H = 1350;
   var SANS = 'system-ui,-apple-system,"Segoe UI","Noto Sans",Roboto,sans-serif';
   var imgs = {};
   function load(src) {
@@ -16,7 +16,7 @@
     });
     return imgs[src];
   }
-  function poseSrc(o) { return o.src || A + 'pose-' + (o.pose || '03') + '.webp'; }
+  function poseSrc(o) { return o.src || A + (o.pose || 'cheer') + '.webp'; }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function wrap(c, text, maxW) {
     var words = String(text).split(/\s+/), lines = [], cur = '';
@@ -34,19 +34,19 @@
   }
   function mark(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s / 40, s / 40);
-    rr(c, 0, 0, 40, 40, 9); c.fillStyle = '#7A1A2B'; c.fill(); c.strokeStyle = '#ffffff55'; c.lineWidth = 1.5; c.stroke();
+    rr(c, 0, 0, 40, 40, 9); c.fillStyle = '#0a3e38'; c.fill(); c.strokeStyle = '#ffffff55'; c.lineWidth = 1.5; c.stroke();
     c.fillStyle = '#fff'; c.font = '800 17px ' + SANS; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('AI', 20, 24);
     c.fillStyle = '#e9b949'; rr(c, 9, 28.5, 22, 2.2, 1); c.fill(); rr(c, 9, 32.2, 22, 2.2, 1); c.fill(); c.restore();
   }
 
   function make(o) {
     var extra = (o.props || []).map(function (p) { return load(p.src); });
-    return Promise.all([load(A + 'stage-office.webp'), load(poseSrc(o)), o.fx ? load(A + 'fx-' + o.fx + '.webp') : null].concat(extra)).then(function (r) {
-      var set = r[0], pose = r[1], fx = r[2], props = r.slice(3);
+    return Promise.all([load(poseSrc(o)), o.fx ? load(A + 'fx-' + o.fx + '.webp') : null].concat(extra)).then(function (r) {
+      var pose = r[0], fx = r[1], props = r.slice(2);
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
-      // maroon clay background
+      // dark teal background
       var bg = c.createRadialGradient(W * .85, H * .08, 40, W * .6, H * .4, H * 1.05);
-      bg.addColorStop(0, '#93283c'); bg.addColorStop(.42, '#7A1A2B'); bg.addColorStop(1, '#3f0c16');
+      bg.addColorStop(0, '#16594e'); bg.addColorStop(.42, '#0a3e38'); bg.addColorStop(1, '#042521');
       c.fillStyle = bg; c.fillRect(0, 0, W, H);
       c.globalAlpha = .55; c.fillStyle = grain(c, .22); c.fillRect(0, 0, W, H); c.globalAlpha = 1;
       // brand row
@@ -55,10 +55,10 @@
       // kicker
       c.fillStyle = '#e9b949'; c.font = '800 30px ' + SANS; c.textBaseline = 'alphabetic';
       if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
-      c.fillText(String(o.kicker || 'Gyaani’s Desk').toUpperCase(), 72, 216);
+      c.fillText(String(o.kicker || 'Ditto’s Desk').toUpperCase(), 72, 216);
       if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
       // headline
-      var hd = fit(c, o.head || 'I briefed Gyaani well', '800', 96, 64, W - 144, 2);
+      var hd = fit(c, o.head || 'I briefed Ditto well', '800', 96, 64, W - 144, 2);
       c.fillStyle = '#fff'; c.font = '800 ' + hd.size + 'px ' + SANS;
       hd.lines.forEach(function (l, k) { c.fillText(l, 70, 216 + 22 + hd.size * (k + 1) * 1.02); });
       var top = 216 + 22 + hd.size * hd.lines.length * 1.02 + 40;
@@ -66,9 +66,7 @@
       var sx = 70, sy = Math.max(top, 420), sw = W - 140, sh = 1090 - sy;
       c.save(); c.shadowColor = '#0009'; c.shadowBlur = 60; c.shadowOffsetY = 30; rr(c, sx, sy, sw, sh, 44); c.fillStyle = '#f4e6d4'; c.fill(); c.restore();
       var b = 16; c.save(); rr(c, sx + b, sy + b, sw - 2 * b, sh - 2 * b, 32); c.clip();
-      if (set) { var sc = Math.max((sw - 2 * b) / set.width, (sh - 2 * b) / set.height), iw = set.width * sc, ih = set.height * sc;
-        c.drawImage(set, sx + b + (sw - 2 * b - iw) / 2, sy + b + (sh - 2 * b - ih) * .35, iw, ih); }
-      else { c.fillStyle = '#8bab3f'; c.fillRect(sx, sy, sw, sh); }
+      c.fillStyle = '#fff0d4'; c.fillRect(sx, sy, sw, sh);
       var glow = c.createRadialGradient(sx + sw * .6, sy + sh * .5, 10, sx + sw * .6, sy + sh * .5, sw * .6);
       glow.addColorStop(0, '#ffffff38'); glow.addColorStop(1, '#ffffff00'); c.fillStyle = glow; c.fillRect(sx, sy, sw, sh);
       // desk
@@ -79,10 +77,10 @@
       // props on the desk
       props.forEach(function (im, k) { if (!im) return; var p = o.props[k], ph = p.h || 150, pw = im.width * ph / im.height;
         c.save(); c.shadowColor = '#0005'; c.shadowBlur = 14; c.shadowOffsetY = 8; c.drawImage(im, sx + sw * p.x - pw / 2, dy + 24 - ph, pw, ph); c.restore(); });
-      // Gyaani
-      if (pose) { var ph2 = Math.min(sh * .74, 520), pw2 = pose.width * ph2 / pose.height, px = sx + sw * .70 - pw2 / 2, py = dy + 40 - ph2;
+      // Ditto
+      if (pose) { var ph2 = Math.min(sh * .65, sw * .47 * pose.height / pose.width), pw2 = pose.width * ph2 / pose.height, px = sx + sw * .71 - pw2 / 2, py = dy + 40 - ph2;
         c.save(); c.shadowColor = '#0006'; c.shadowBlur = 18; c.shadowOffsetY = 10; c.drawImage(pose, px, py, pw2, ph2); c.restore();
-        if (fx) { var fw = 120, fh = fx.height * fw / fx.width; c.drawImage(fx, px + pw2 * .82, py - 10, fw, fh); } }
+        if (fx) { var fw = 120, fh = fx.height * fw / fx.width; c.drawImage(fx, px + pw2 * .74, py - 64, fw, fh); } }
       c.restore();
       // speech bubble
       if (o.line) {
@@ -123,11 +121,11 @@
     '.gcard::backdrop{background:#2a1d1fd0}' +
     '.gcard .gc-in{position:relative;padding:16px 16px 18px;max-height:calc(100vh - 24px);overflow:auto}' +
     '.gcard h2{font:800 19px/1.3 ' + SANS + ';margin:4px 48px 12px 4px;letter-spacing:-.2px;color:#1d1a1a}' +
-    '.gcard .gc-pv{display:block;width:100%;height:auto;aspect-ratio:1080/1350;border-radius:14px;box-shadow:0 0 0 1px #0001,0 10px 24px #0002;background:#7A1A2B}' +
+    '.gcard .gc-pv{display:block;width:100%;height:auto;aspect-ratio:1080/1350;border-radius:14px;box-shadow:0 0 0 1px #0001,0 10px 24px #0002;background:#0a3e38}' +
     '.gcard .gc-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}' +
     '.gcard .gc-b{display:inline-flex;align-items:center;gap:8px;font:700 15px/1.2 ' + SANS + ';padding:11px 18px;border-radius:12px;border:2px solid transparent;cursor:pointer;text-decoration:none;' +
-    'background:#7A1A2B;color:#fff;box-shadow:0 4px 0 #4d0f1b}.gcard .gc-b:hover{background:#5e1220;color:#fff}' +
-    '.gcard .gc-b.alt{background:#fff;color:#7A1A2B;border-color:#e6cfc4;box-shadow:0 4px 0 #ead9cd}.gcard .gc-b.alt:hover{background:#f7f1ec}' +
+    'background:#0a3e38;color:#fff;box-shadow:0 4px 0 #4d0f1b}.gcard .gc-b:hover{background:#5e1220;color:#fff}' +
+    '.gcard .gc-b.alt{background:#fff;color:#0a3e38;border-color:#e6cfc4;box-shadow:0 4px 0 #ead9cd}.gcard .gc-b.alt:hover{background:#f7f1ec}' +
     '.gcard .gc-b:active{transform:translateY(3px);box-shadow:none}.gcard .gc-b[hidden]{display:none}' +
     '.gcard .gc-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#f1e4d6;font:700 22px/1 ' + SANS + ';color:#5f5757;cursor:pointer}' +
     '.gcard .gc-x:hover{background:#ead6bd}.gcard :focus-visible{outline:3px solid #b8892a;outline-offset:3px}' +
@@ -138,16 +136,16 @@
     dlg = document.createElement('dialog'); dlg.className = 'gcard'; dlg.setAttribute('aria-labelledby', 'gc-h');
     dlg.innerHTML = '<div class="gc-in"><h2 id="gc-h">Your card is ready</h2><button type="button" class="gc-x" aria-label="Close">×</button>' +
       '<img class="gc-pv" alt="" width="1080" height="1350">' +
-      '<div class="gc-row"><a class="gc-b gc-dl" download="gyaani-card.png" href="#">Download</a><button type="button" class="gc-b alt gc-sh" hidden>Share</button></div>' +
+      '<div class="gc-row"><a class="gc-b gc-dl" download="ditto-card.png" href="#">Download</a><button type="button" class="gc-b alt gc-sh" hidden>Share</button></div>' +
       '<p class="gc-st" role="status"></p><p class="gc-note">Made in your browser. It has your score and nothing you typed. Nothing is uploaded.</p></div>';
     document.body.appendChild(dlg);
     dlg.querySelector('.gc-x').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
     dlg.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
-    dlg.querySelector('.gc-dl').addEventListener('click', function () { dlg.querySelector('.gc-st').textContent = 'Saved as gyaani-card.png'; });
+    dlg.querySelector('.gc-dl').addEventListener('click', function () { dlg.querySelector('.gc-st').textContent = 'Saved as ditto-card.png'; });
     dlg.querySelector('.gc-sh').addEventListener('click', function () {
       if (!cur) return;
-      var f = new File([cur.blob], 'gyaani-card.png', { type: 'image/png' });
+      var f = new File([cur.blob], 'ditto-card.png', { type: 'image/png' });
       navigator.share({ files: [f], title: cur.o.head, text: (cur.o.shareText || cur.o.head) + ' https://aiforseries.github.io/lab/' }).catch(function () {});
     });
   }
@@ -157,19 +155,19 @@
     opener = from || document.activeElement;
     var pv = dlg.querySelector('.gc-pv'), st = dlg.querySelector('.gc-st');
     st.textContent = 'Drawing your card…'; pv.removeAttribute('src');
-    pv.alt = 'Share card: ' + (o.head || '') + (o.score ? ', ' + o.score : '') + '. Gyaani the clay robot. aiforseries.github.io/lab';
+    pv.alt = 'Share card: ' + (o.head || '') + (o.score ? ', ' + o.score : '') + '. Ditto the orange octopus. aiforseries.github.io/lab';
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
     return blob(o).then(function (b) {
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(b); cur = { blob: b, o: o };
-      pv.src = url; dlg.querySelector('.gc-dl').href = url; dlg.querySelector('.gc-dl').download = (o.file || 'gyaani-card') + '.png';
+      pv.src = url; dlg.querySelector('.gc-dl').href = url; dlg.querySelector('.gc-dl').download = (o.file || 'ditto-card') + '.png';
       var sh = dlg.querySelector('.gc-sh'), can = false;
-      try { can = !!(navigator.canShare && navigator.canShare({ files: [new File([b], 'gyaani-card.png', { type: 'image/png' })] })); } catch (e) {}
+      try { can = !!(navigator.canShare && navigator.canShare({ files: [new File([b], 'ditto-card.png', { type: 'image/png' })] })); } catch (e) {}
       sh.hidden = !can; st.textContent = '';
       return b;
     });
   }
   // fetch the pieces with the page, so making a card later needs nothing from the network
-  ['stage-office', 'pose-01', 'pose-03', 'pose-05', 'pose-06', 'fx-star', 'fx-heart', 'fx-halo', 'fx-bulb'].forEach(function (n) { load(A + n + '.webp'); });
-  window.GyaaniCard = { open: open, make: make, blob: blob, close: close, load: load };
+  ['hero', 'think', 'point', 'cheer', 'fx-star', 'fx-heart', 'fx-halo', 'fx-bulb'].forEach(function (n) { load(A + n + '.webp'); });
+  window.DittoCard = { open: open, make: make, blob: blob, close: close, load: load };
 })();

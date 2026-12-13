@@ -1,4 +1,4 @@
-/* Gyaani's Desk: the pieces every /lab/ page shares (hero art, trust badge, "learn the full method", more tools), loaded after each page's own CSS.
+/* Ditto's Desk: the pieces every /lab/ page shares (hero art, trust badge, "learn the full method", more tools), loaded after each page's own CSS.
    build_lab.py copies this to /lab/desk.css and links it from all five pages. Local only: no fonts, no external files. Classes start with gd- so they never meet the tools' own names. */
 :root{--gd-ink:#1d1a1a;--gd-muted:#5f5757;--gd-accent:#7A1A2B;--gd-accent2:#5e1220;--gd-gold:#e9b949;--gd-good:#1d6b35;--gd-line:#e6dbd2;--gd-sans:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif}
 
@@ -8,7 +8,7 @@
 .top nav a.on{color:var(--gd-accent);box-shadow:inset 0 -2px 0 var(--gd-accent);border-radius:0}
 .lh .crumbs a{color:#FFD875}.lh .crumbs a:hover{color:#fff}
 
-/* ---------- tool hero: text left, the tool's Gyaani tile right (same art as its card on /lab/) ---------- */
+/* ---------- tool hero: text left, the tool's Ditto tile right (same art as its card on /lab/) ---------- */
 .gd-art{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:22px;background:var(--tb,#f3d9a6);
 box-shadow:inset 0 -14px 0 var(--tf,#e3c58b),0 0 0 6px #fff8ec,0 18px 40px #0006}
 .gd-art::before{content:"";position:absolute;inset:0;background:var(--grain,none);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
@@ -55,7 +55,7 @@ box-shadow:inset 0 -4px 0 #ecdcc4,0 14px 30px #0005}
 
 /* ---------- the end of every tool: learn the full method, then the other tools ---------- */
 .gd-end{margin-top:56px;padding:46px 0 10px;background:linear-gradient(#f7ede2,#f3e5d6);border-top:1px solid var(--gd-line)}
-/* the end section runs on under the footer, so the 100 px that corner.js keeps above the footer on phones (for the peeping Gyaani) shows the same colour; .gd-end is not positioned, so the footer paints over that strip when it has no margin */
+/* the end section runs on under the footer, so the 100 px that corner.js keeps above the footer on phones (for the peeping Ditto) shows the same colour; .gd-end is not positioned, so the footer paints over that strip when it has no margin */
 .gd-end{margin-bottom:-100px;padding-bottom:100px}
 main:has(.gd-end:last-child)+footer{margin-top:0}
 .gd-endw{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:46px!important}
@@ -97,3 +97,14 @@ box-shadow:0 0 0 1px var(--gd-line),0 8px 20px #7a1a2b12;transition:transform .2
 .gd-books span{font:13.5px/1.4 var(--gd-sans);color:var(--gd-muted);margin-top:-6px}
 @media (max-width:640px){.gd-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .books-sub{margin:.2em 0 0;font:16px/1.55 var(--gd-sans);color:var(--gd-muted);max-width:44em}
+
+/* Leave room for Ditto’s arms alongside the props. */
+.gd-art .gd-g,.th .t-g{left:48%;width:49%;height:77%;object-fit:contain;object-position:center bottom}
+.gd-art .gd-fx,.th .t-fx{left:auto;right:4%;top:5%;max-height:27%;object-fit:contain}
+.th-game .t-scene{inset:auto auto 8% 7%;width:36%;height:65%;object-fit:contain}
+.stage,#desk{background:#ffefce}
+.stage>.set,#desk .set{inset:auto auto 10% 4%;width:34%;height:auto}
+.ag-scene>.set{bottom:5%;left:38%;width:26%}
+.stage .pose,.stage .cheer{height:58%;max-width:51%;object-fit:contain;object-position:center bottom;left:69%}
+.stage .ag-gy{width:27%;left:58%}
+.stage[data-level="safe"] .ag-gy{width:21%;left:61%}

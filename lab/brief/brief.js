@@ -1,4 +1,4 @@
-/* Brief Gyaani: a transparent, rule-based scorer for a brief to an AI. No AI, no network: every rule is in this file.
+/* Brief Ditto: a transparent, rule-based scorer for a brief to an AI. No AI, no network: every rule is in this file.
    It looks for six things a junior would need, and warns when a brief looks like it contains real data. */
 (function () {
   'use strict';
@@ -60,7 +60,7 @@
     judge: /(\bi (will|'ll|shall) (decide|review|check|judge|read|redo|verify|sign|look)|\bi decide|for my review|for me to (review|decide|check)|for (me|a person|the reviewer)\b|my (review|judgement|judgment|call|sign-off)|don't (conclude|decide|treat|post|correct|claim|write)|do not (conclude|decide|treat|call|post|correct|rewrite|write|claim)|not (a |the )?(finding|default)|is a lead|ask (me )?before|wait for my|stop there|stop and|unverified|\bi (sign|approve)|we vouch)/
   };
   var CHECKS = [
-    { id: 'what', name: 'The task', q: 'What should he do?', tip: 'Start with one clear job: “Reconcile X with Y and list what does not match.”' },
+    { id: 'what', name: 'The task', q: 'What should Ditto do?', tip: 'Start with one clear job: “Reconcile X with Y and list what does not match.”' },
     { id: 'data', name: 'The data, and where it is', q: 'Which files, where, and only the headings?', tip: 'Name the files and the folder, and say “read only the column headings”. Never paste the rows.' },
     { id: 'rule', name: 'The condition or rule', q: 'Which rule decides a match or a flag?', tip: 'Give the rule: the period, the threshold from your master, “within 3 days”, “match on GSTIN plus invoice number”.' },
     { id: 'out', name: 'The output', q: 'What comes back, and in what shape?', tip: 'Say what comes back: “Save Result.xlsx with sheets: Matched, Unmatched” or “a table with columns: …”.' },
@@ -116,16 +116,16 @@
   var WHY = {
     what: { pass: 'Clear job and clear object.', part: 'Say the job and what it is done on, in one sentence.' },
     data: { pass: 'Files named, headings only.', part: 'Name the files and folder, and say “only the column headings”.' },
-    rule: { pass: 'He knows the rule.', part: 'A period alone is not a rule. Add the threshold source, the match key or what to ignore.' },
-    out: { pass: 'He knows what to hand back.', part: 'Name the file and its sheets or columns.' },
+    rule: { pass: 'Ditto knows the rule.', part: 'A period alone is not a rule. Add the threshold source, the match key or what to ignore.' },
+    out: { pass: 'Ditto knows what to hand back.', part: 'Name the file and its sheets or columns.' },
     chk: { pass: 'Counts and totals, so you can trust it.', part: 'Add a second check: counts and totals that tie.' },
     safe: { pass: 'Runs locally, and you keep the judgement.', part: 'You have one half. Add the other: runs on this computer on copies, and you decide.' }
   };
   var LV = [
-    { min: 0, name: 'Confused', head: 'Gyaani is lost.', pose: '04', fx: 'spiral', line: 'Kya karna hai? Kaunsi file? …Main kuch bhi kar dunga!', color: '#c0392b' },
-    { min: 2, name: 'Guessing', head: 'Gyaani is guessing.', pose: '01', fx: 'sweat', line: 'Samajh gaya! …Lagbhag. Thoda aur batao?', color: '#d35400' },
-    { min: 4, name: 'Eager', head: 'Gyaani is eager, and nearly there.', pose: '05', fx: 'bulb', line: 'Bas thoda aur! Phir main brilliant.', color: '#c98a12' },
-    { min: 6, name: 'Brilliant', head: 'Gyaani is brilliant.', pose: '03', fx: 'star', line: 'Ab main brilliant hoon! Kaam aapke laptop pe, faisla aapka.', color: '#2e8b57' }
+    { min: 0, name: 'Confused', head: 'Ditto is lost.', pose: 'think', fx: 'spiral', line: 'Kya karna hai? Kaunsi file? …Main kuch bhi kar dunga!', color: '#c0392b' },
+    { min: 2, name: 'Guessing', head: 'Ditto is guessing.', pose: 'hero', fx: 'sweat', line: 'Samajh gaya! …Lagbhag. Thoda aur batao?', color: '#d35400' },
+    { min: 4, name: 'Eager', head: 'Ditto is eager, and nearly there.', pose: 'point', fx: 'bulb', line: 'Bas thoda aur! Phir main brilliant.', color: '#c98a12' },
+    { min: 6, name: 'Brilliant', head: 'Ditto is brilliant.', pose: 'cheer', fx: 'star', line: 'Ab main brilliant hoon! Kaam aapke laptop pe, faisla aapka.', color: '#2e8b57' }
   ];
   function level(n) { var l = LV[0]; LV.forEach(function (x) { if (n >= x.min) l = x; }); return l; }
 
@@ -135,8 +135,8 @@
   var root = $('#brief'); if (!root) return;
   var ta = $('#bf-text'), chips = $('#bf-tasks'), sceneEl = $('#bf-scene'), list = $('#bf-checks'), dial = $('#bf-dial'), live = $('#bf-live'),
       warn = $('#bf-warn'), strongBox = $('#bf-strong'), strongPre = $('#bf-strong-text'), mini = $('#bf-mini'), cardBtn = $('#bf-card');
-  var react = Gyaani.stage($('#bf-stage'));
-  Gyaani.preload(Gyaani.poses.concat(['bang', 'spiral', 'sweat', 'bulb', 'star'].map(function (f) { return Gyaani.A + 'fx-' + f + '.webp'; })));
+  var react = Ditto.stage($('#bf-stage'));
+  Ditto.preload(Ditto.poses.concat(['bang', 'spiral', 'sweat', 'bulb', 'star'].map(function (f) { return Ditto.A + 'fx-' + f + '.webp'; })));
   var cur = T[0], last = null, timer = 0, announce = 0;
   chips.innerHTML = T.map(function (t, i) {
     return '<li><button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '"><small>' + t.who + '</small>' + t.title + '</button></li>';
@@ -173,16 +173,16 @@
     $('b', dial).innerHTML = (empty ? 0 : r.n) + '<small>/6</small>';
     $('#bf-lv').textContent = empty ? 'Waiting for your brief' : r.data.length ? 'Real data found' : lv.name;
     $('#bf-lv').style.color = empty ? '' : lv.color;
-    $('#bf-head').textContent = empty ? 'Brief him like a junior.' : r.data.length ? 'Stop. That looks like real data.' : lv.head;
+    $('#bf-head').textContent = empty ? 'Brief Ditto like a junior.' : r.data.length ? 'Stop. That looks like real data.' : lv.head;
     $('#bf-sub').textContent = empty ? 'Six things a junior needs: what, where, the rule, the output, the checks, and who decides.' :
       r.n === 6 ? 'All six. This is a brief you can hand over.' : (6 - r.n) + ' of 6 still to fix. The tips below say how.';
     warn.hidden = !r.data.length;
     if (r.data.length) $('#bf-warn-t').textContent = 'Your brief seems to contain ' + r.data.join(' and ').replace(/ and (?=.* and )/g, ', ') + '. In a real chat that data has now left your computer. Give the AI the column headings instead, and let its script read the file on your own machine.';
-    mini.textContent = empty ? 'Score: 0 of 6' : 'Score: ' + r.n + ' of 6 · ' + (r.data.length ? 'real data found!' : lv.name) + '  ·  See Gyaani ↓';
+    mini.textContent = empty ? 'Score: 0 of 6' : 'Score: ' + r.n + ' of 6 · ' + (r.data.length ? 'real data found!' : lv.name) + '  ·  See Ditto ↓';
     mini.className = 'mini' + (empty ? '' : r.data.length ? ' bad' : r.n === 6 ? ' ok' : '');
     grow();
-    if (empty) react({ pose: '02', fx: null, line: 'Brief do! Kya, kahan, kaunsa rule, kya wapas chahiye?' });
-    else if (r.data.length) react({ pose: '02', fx: 'bang', line: 'Arre! Yeh toh asli data hai. Sirf headings do!' });
+    if (empty) react({ pose: 'hero', fx: null, line: 'Brief do! Kya, kahan, kaunsa rule, kya wapas chahiye?' });
+    else if (r.data.length) react({ pose: 'hero', fx: 'bang', line: 'Arre! Yeh toh asli data hai. Sirf headings do!' });
     else react({ pose: lv.pose, fx: lv.fx, line: lv.line });
     cardBtn.disabled = empty;
     last = { r: r, lv: lv, empty: empty };
@@ -210,11 +210,11 @@
   $('#bf-copy').addEventListener('click', function () { if (ta.value.trim()) copy(ta.value, this); });
   $('#bf-copy-strong').addEventListener('click', function () { copy(cur.strong, this); });
   cardBtn.addEventListener('click', function () {
-    if (!last || last.empty || !window.GyaaniCard) return;
+    if (!last || last.empty || !window.DittoCard) return;
     var n = last.r.n, lv = last.lv;
-    GyaaniCard.open({ kicker: 'Brief Gyaani', head: n === 6 ? 'My brief scored 6/6' : 'My brief scored ' + n + '/6', score: n + '/6', scoreLabel: 'My brief',
-      pose: lv.pose === '04' ? '04' : lv.pose, fx: lv.fx, line: lv.line, sub: 'Task: ' + cur.title,
-      habit: 'What, where, the rule, the output, the checks, and who decides.', file: 'gyaani-brief-' + n + 'of6', shareText: 'My brief to Gyaani scored ' + n + '/6. Can you brief him better?' }, cardBtn);
+    DittoCard.open({ kicker: 'Brief Ditto', head: n === 6 ? 'My brief scored 6/6' : 'My brief scored ' + n + '/6', score: n + '/6', scoreLabel: 'My brief',
+      pose: lv.pose, fx: lv.fx, line: lv.line, sub: 'Task: ' + cur.title,
+      habit: 'What, where, the rule, the output, the checks, and who decides.', file: 'ditto-brief-' + n + 'of6', shareText: 'My brief to Ditto scored ' + n + '/6. Can you brief Ditto better?' }, cardBtn);
   });
   pick(0);
 })();

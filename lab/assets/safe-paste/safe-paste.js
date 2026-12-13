@@ -258,7 +258,7 @@
     $('#pill-hl').hidden = !res || !res.sens; $('#ok-band').hidden = !res;
     if (!res) {
       vt.className = 'vt'; vt.textContent = 'Nothing pasted yet';
-      vs.textContent = 'Paste some rows or try the sample. Gyaani will tell you what an AI chat would see.';
+      vs.textContent = 'Paste some rows or try the sample. Ditto will tell you what an AI chat would see.';
       chips.innerHTML = ''; live.textContent = '';
       $('#hl-view').innerHTML = '<p class="empty">Paste something above, or press <strong>Try a sample</strong>.</p>';
       $('#mk-view').innerHTML = '<p class="empty">The masked copy appears here.</p>'; $('#key-view').innerHTML = '';
@@ -283,7 +283,7 @@
       return '<li class="t-' + t + '"><b>' + fmt(c) + '</b> ' + esc(c === 1 ? T[t][0] : T[t][1]) + (u < c && u > 0 ? ' <small>(' + fmt(u) + ' different)</small>' : '') + '</li>';
     }).join('');
     live.textContent = vt.textContent + '. ' + (parts.length ? 'Found ' + parts.join(', ') + '.' : '');
-    // Gyaani
+    // Ditto
     if (res.sens >= 10 || res.counts.aadhaar) setMood('lots', 'sweat', pick(['Arre! Aankhein band! ' + fmt(res.sens) + ' sensitive cheezein!', 'Main yeh nahi dekh sakta! Chat mein toh bilkul nahi.']));
     else if (res.sens) setMood('some', 'bang', ids ? fmt(ids) + ' ID' + (ids > 1 ? 's' : '') + ' dikhe! Yeh chat mein nahi jaayega.' : 'Naam aur number dikhe. Yeh nahi bhejna.');
     else if (res.counts.amount || res.counts.date) setMood('some', 'bang', 'ID nahi, par yeh company ke figures hain.');
@@ -389,33 +389,23 @@
     return L.join('\n');
   }
 
-  /* ---------- Gyaani ---------- */
-  var flap = 0, typing = 0;
+  /* ---------- Ditto ---------- */
+  var typing = 0;
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function mouth(m) { if (m) gy.setAttribute('data-m', m); else gy.removeAttribute('data-m'); }
-  function talk(ms) {
-    clearTimeout(flap); if (reduce) return;
-    var end = Date.now() + ms, last = 0;
-    (function step() { if (Date.now() > end) { mouth(0); return; } var m; do { m = 1 + Math.floor(Math.random() * 4); } while (m === last); last = m; mouth(Math.random() < .18 ? 0 : m); flap = setTimeout(step, 70 + Math.random() * 50); })();
-  }
   function show(s, fx, line) {
     var changed = stage.getAttribute('data-s') !== s || bub.textContent !== line;
     stage.setAttribute('data-s', s); stage.setAttribute('data-fx', fx || '');
     if (!changed) return;
+    gy.querySelector('.gy-head').src = '/assets/ditto/' + (s === 'lots' || s === 'some' ? 'think' : 'hero') + '.webp';
     clearInterval(typing);
     if (reduce) { bub.textContent = line; return; }
     bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
     var n = 0; bub.textContent = '';
     typing = setInterval(function () { n++; bub.textContent = line.slice(0, n); if (n >= line.length) clearInterval(typing); }, 22);
-    if (s !== 'lots' && s !== 'cheer') talk(line.length * 22 + 200);
     if (s !== 'lots') { gy.classList.remove('hop'); void gy.offsetWidth; gy.classList.add('hop'); }
   }
   function setMood(s, fx, line) { mood = { s: s, fx: fx, line: line }; if (tab !== 'hd' || !A) show(s, fx, line); }
   gy.addEventListener('animationend', function (e) { if (e.animationName === 'gy-hop') gy.classList.remove('hop'); });
-  if (!reduce) (function blink() {
-    setTimeout(function () { if (stage.getAttribute('data-s') !== 'lots') { gy.classList.add('blink'); setTimeout(function () { gy.classList.remove('blink'); }, 120); } blink(); }, 2200 + Math.random() * 3000);
-  })();
-
   /* ---------- tabs ---------- */
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
   function select(t, focus) {

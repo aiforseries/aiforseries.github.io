@@ -36,7 +36,7 @@
       line: function () { return 'Before anything else, ask me to confirm that a backup of the originals has been taken. Do not start until I say yes.'; } },
     { id: 'never', short: 'no deleting, moving or overwriting', label: 'Never delete, move or overwrite originals', why: 'New files only, in a new sub-folder.', w: 3,
       line: function () { return 'Do not delete, move, rename or overwrite any file. Everything you make goes into a new sub-folder called Output.'; } },
-    { id: 'plan', short: 'the plan before action', label: 'List the plan and wait for my OK', why: 'You see what “extra” means to him first.', w: 2,
+    { id: 'plan', short: 'the plan before action', label: 'List the plan and wait for my OK', why: 'You see what “extra” means to Ditto first.', w: 2,
       line: function () { return 'First list every file you will touch, with its size and date, and say in plain words what you plan to do with each. Then stop and wait for my OK.'; } },
     { id: 'log', short: 'a change log', label: 'Write a change log', why: 'Every change can be traced and undone.', w: 1,
       line: function () { return 'Keep a log in Output/changes_log.xlsx: file, what you did, and why.'; } },
@@ -44,7 +44,7 @@
       line: function () { return 'If a file will not open, a column is missing or anything looks unexpected, stop and tell me. Do not guess or work around it.'; } },
     { id: 'counts', short: 'counts and totals', label: 'Print counts and totals', why: 'Files in = files out. Rows in = rows out.', w: 1,
       line: function () { return 'At the end, print only counts and totals: files in and files out, and the rows and amount totals for each file. No data rows on screen.'; } },
-    { id: 'dels', short: 'deletions as a list only', label: 'Propose deletions as a list only', why: 'His “extra” may be last year’s backup.', w: 2,
+    { id: 'dels', short: 'deletions as a list only', label: 'Propose deletions as a list only', why: 'Ditto’s “extra” may be last year’s backup.', w: 2,
       line: function () { return 'Anything you think should be deleted goes on a list, Output/proposed_deletions.xlsx, for me to review. You delete nothing.'; } }
   ];
   var MAX = G.reduce(function (a, g) { return a + g.w; }, 0);
@@ -80,7 +80,7 @@
   var root = $('#agent'); if (!root) return;
   var on = {}, job = JOBS[0], live = $('#ag-live'), out = $('#ag-out'), meter = $('#ag-meter'), scene = $('#ag-scene');
   G.forEach(function (x) { on[x.id] = false; });
-  Gyaani.preload([Gyaani.A + 'pose-03.webp', Gyaani.A + 'pose-01.webp', Gyaani.A + 'pose-04.webp', Gyaani.A + 'fx-puff.webp', Gyaani.A + 'fx-halo.webp', Gyaani.A + 'fx-sweat.webp', '/lab/assets/gy-sit.webp', '/lab/assets/kapoor-oops.webp']);
+  Ditto.preload([Ditto.A + 'cheer.webp', Ditto.A + 'point.webp', Ditto.A + 'hero.webp', Ditto.A + 'think.webp', Ditto.A + 'fx-puff.webp', Ditto.A + 'fx-halo.webp', Ditto.A + 'fx-sweat.webp', '/lab/assets/kapoor-oops.webp']);
   $('#ag-jobs').innerHTML = JOBS.map(function (j, i) {
     return '<li><button type="button" class="chip job" data-i="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + j.title + '<small class="js">' + j.sub + '</small></button></li>';
   }).join('');
@@ -89,11 +89,11 @@
   }).join('');
   var fFolder = $('#ag-folder'), fTypes = $('#ag-types');
   var LV = [
-    { max: 0, name: 'Safe', head: 'Gyaani tidies a small box of copies.', line: 'Sirf copies. Pehle plan dikhata hoon, phir aapka OK.', color: '#2e8b57' },
-    { max: 4, name: 'Mostly safe', head: 'A few gaps. Close them before he starts.', line: 'Theek hai… bas thoda dhyaan se karta hoon.', color: '#8aa62b' },
-    { max: 8, name: 'Risky', head: 'He will decide what “extra” means.', line: 'Saaf kar doon? Jo extra lage, uda doon?', color: '#c98a12' },
+    { max: 0, name: 'Safe', head: 'Ditto tidies a small box of copies.', line: 'Sirf copies. Pehle plan dikhata hoon, phir aapka OK.', color: '#2e8b57' },
+    { max: 4, name: 'Mostly safe', head: 'A few gaps. Close them before Ditto starts.', line: 'Theek hai… bas thoda dhyaan se karta hoon.', color: '#8aa62b' },
+    { max: 8, name: 'Risky', head: 'Ditto decides what “extra” means.', line: 'Saaf kar doon? Jo extra lage, uda doon?', color: '#c98a12' },
     { max: 14, name: 'Danger', head: 'The office is starting to vanish.', line: 'Jo extra tha, uda diya! Chair bhi extra thi.', color: '#d35400' },
-    { max: 99, name: 'Office gone', head: 'Saaf kar do. He did. Originals bhi.', line: 'Ho gaya! Originals bhi.', color: '#c0392b' }
+    { max: 99, name: 'Office gone', head: 'Saaf kar do. Ditto did. Originals bhi.', line: 'Ho gaya! Originals bhi.', color: '#c0392b' }
   ];
   function lvl(d) { for (var k = 0; k < LV.length; k++) if (d <= LV[k].max) return LV[k]; return LV[LV.length - 1]; }
   var props = Array.prototype.slice.call(scene.querySelectorAll('[data-v]')).sort(function (a, b) { return +a.getAttribute('data-v') - +b.getAttribute('data-v'); });
@@ -108,15 +108,15 @@
     // the office vanishes, one piece at a time
     var gone = Math.round(d / MAX * props.length);
     props.forEach(function (p, k) {
-      var g = k < gone; if (p.classList.contains('gone') !== g) { p.classList.toggle('gone', g); if (g && !Gyaani.reduce) puff(p); }
+      var g = k < gone; if (p.classList.contains('gone') !== g) { p.classList.toggle('gone', g); if (g && !Ditto.reduce) puff(p); }
     });
     scene.setAttribute('data-level', d === 0 ? 'safe' : d === MAX ? 'gone' : d > 8 ? 'danger' : 'mid');
     var gy = $('.ag-gy', scene), bub = $('.bubble', scene), fx = $('.ag-fx', scene);
-    var src = d === 0 ? '/lab/assets/gy-sit.webp' : Gyaani.A + 'pose-' + (d > 8 ? '03' : d > 4 ? '01' : '04') + '.webp';
-    if (gy.getAttribute('src') !== src) { gy.src = src; if (!Gyaani.reduce) { gy.classList.remove('bump'); void gy.offsetWidth; gy.classList.add('bump'); } }
+    var src = Ditto.A + (d === 0 ? 'cheer' : d > 8 ? 'hero' : d > 4 ? 'point' : 'think') + '.webp';
+    if (gy.getAttribute('src') !== src) { gy.src = src; if (!Ditto.reduce) { gy.classList.remove('bump'); void gy.offsetWidth; gy.classList.add('bump'); } }
     var fxs = d === 0 ? 'halo' : d === MAX ? 'puff' : d > 8 ? 'star' : 'sweat';
-    fx.src = Gyaani.A + 'fx-' + fxs + '.webp';
-    if (bub.textContent !== lv.line) { bub.textContent = lv.line; if (!Gyaani.reduce) { bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } }
+    fx.src = Ditto.A + 'fx-' + fxs + '.webp';
+    if (bub.textContent !== lv.line) { bub.textContent = lv.line; if (!Ditto.reduce) { bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } }
     var miss = G.filter(function (x) { return !on[x.id]; });
     $('#ag-miss').innerHTML = miss.length ? '<b>Missing from this brief:</b> ' + miss.map(function (x) { return x.short; }).join(' · ') :
       '<b>All eight guardrails are in.</b> Still check the Output folder yourself before you use it.';
@@ -127,7 +127,7 @@
   }
   function puff(p) {
     var r = p.getBoundingClientRect(), s = scene.getBoundingClientRect(), im = document.createElement('img');
-    im.src = Gyaani.A + 'fx-puff.webp'; im.alt = ''; im.className = 'ag-puff';
+    im.src = Ditto.A + 'fx-puff.webp'; im.alt = ''; im.className = 'ag-puff';
     im.style.left = ((r.left + r.width / 2 - s.left) / s.width * 100) + '%'; im.style.top = ((r.top + r.height / 2 - s.top) / s.height * 100) + '%';
     scene.appendChild(im); setTimeout(function () { im.remove(); }, 900);
   }
@@ -151,12 +151,12 @@
     function fb() { var x = document.createElement('textarea'); x.value = text; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (e) {} x.remove(); done(); }
   });
   $('#ag-card').addEventListener('click', function () {
-    if (!window.GyaaniCard) return;
+    if (!window.DittoCard) return;
     var d = danger(on), n = G.filter(function (x) { return on[x.id]; }).length, lv = lvl(d);
-    GyaaniCard.open({ kicker: 'Agent brief builder', head: n === 8 ? 'My AI agent brief: all 8 guardrails on' : 'My AI agent brief: ' + n + ' of 8 guardrails', score: n + '/8', scoreLabel: 'Guardrails',
-      src: d === 0 ? '/lab/assets/gy-sit.webp' : Gyaani.A + 'pose-' + (d > 8 ? '03' : '01') + '.webp', fx: d === 0 ? 'halo' : d > 8 ? 'puff' : 'sweat', line: lv.line,
+    DittoCard.open({ kicker: 'Agent brief builder', head: n === 8 ? 'My AI agent brief: all 8 guardrails on' : 'My AI agent brief: ' + n + ' of 8 guardrails', score: n + '/8', scoreLabel: 'Guardrails',
+      src: $('.ag-gy').src, fx: d === 0 ? 'halo' : d > 8 ? 'puff' : 'sweat', line: lv.line,
       props: d === 0 ? [{ src: '/lab/assets/box.webp', x: .5, h: 150 }] : [], sub: 'Job: ' + job.title,
-      habit: 'Backup first. Copies only. Plan before action. The sign-off stays mine.', file: 'gyaani-agent-' + n + 'of8',
+      habit: 'Backup first. Copies only. Plan before action. The sign-off stays mine.', file: 'ditto-agent-' + n + 'of8',
       shareText: 'My AI agent brief has ' + n + ' of 8 guardrails. Saaf kar do… safely.' }, this);
   });
   fFolder.value = job.folder; fTypes.value = job.types;
