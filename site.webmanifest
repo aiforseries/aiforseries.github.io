@@ -3,8 +3,8 @@
  "short_name": "AI For Series",
  "start_url": "/",
  "display": "browser",
- "background_color": "#fffdfa",
- "theme_color": "#7A1A2B",
+ "background_color": "#f7faf6",
+ "theme_color": "#021e15",
  "icons": [
   {
    "src": "/icon-192.png",
