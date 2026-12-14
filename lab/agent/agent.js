@@ -90,7 +90,7 @@
   var fFolder = $('#ag-folder'), fTypes = $('#ag-types');
   var LV = [
     { max: 0, name: 'Safe', head: 'Ditto tidies a small box of copies.', line: 'Sirf copies. Pehle plan dikhata hoon, phir aapka OK.', color: '#2e8b57' },
-    { max: 4, name: 'Mostly safe', head: 'A few gaps. Close them before Ditto starts.', line: 'Theek hai… bas thoda dhyaan se karta hoon.', color: '#8aa62b' },
+    { max: 4, name: 'Mostly safe', head: 'A few gaps. Close them before Ditto starts.', line: 'Theek hai… bas thoda dhyaan se karta hoon.', color: '#075742' },
     { max: 8, name: 'Risky', head: 'Ditto decides what “extra” means.', line: 'Saaf kar doon? Jo extra lage, uda doon?', color: '#c98a12' },
     { max: 14, name: 'Danger', head: 'The office is starting to vanish.', line: 'Jo extra tha, uda diya! Chair bhi extra thi.', color: '#d35400' },
     { max: 99, name: 'Office gone', head: 'Saaf kar do. Ditto did. Originals bhi.', line: 'Ho gaya! Originals bhi.', color: '#c0392b' }
