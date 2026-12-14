@@ -1,19 +1,18 @@
 /* Shared by the series, guides, episode players and lab. */
-@font-face{font-family:"DM Serif Display";src:url(/assets/brand/dm-serif-display.woff) format("woff");font-weight:400;font-display:swap}
 :root{
  --paper:#f7faf6;--ink:#07392d;--dark:#021e15;--accent:#075742;--light:#ffdb94;--line:#acc3b7;--stone:#e3f1e9;
  --bg:var(--paper);--soft:var(--stone);--muted:#395b50;--accent2:var(--dark);
  --gold:var(--light);--gold-hi:var(--light);--gold-lo:#f5c670;--cream:#fff;
- --display:"DM Serif Display",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --display:Georgia,serif;--sans:Arial,sans-serif;
  --hero-bg:linear-gradient(112deg,var(--dark) 18%,var(--ink) 72%,var(--accent));
  --card-shadow:0 2px 8px #021e150a;--card-shadow-hi:0 5px 18px #021e151a;
  --s-chat:var(--accent);--s-clay:#956313;--s-ladder:#28584c;--s-tvd:#126353
 }
 body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--paper)}
 h1,h2,.bh-hl,.card h3,.path h3,.eps .t,.vc .t,.book h3,.pc h3,.bk h3,.tool h3{
- font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.025em!important}
+ font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.035em!important}
 h1,h2{line-height:1.1}
-.card h3,.path h3,.eps .t,.vc .t{font-size:1.3rem;line-height:1.14}
+.card h3,.path h3,.eps .t,.vc .t{font-size:clamp(22px,1.8vw,25px);line-height:1.15}
 .info2 h2,.pc-head h2,.pm h2{font-family:var(--sans)!important;font-weight:750!important;letter-spacing:0!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
@@ -75,8 +74,8 @@ body footer .sp{background:var(--light);width:3px;height:16px;box-shadow:none}
 .eh .crumbs{margin-bottom:12px}
 .eh-media{max-width:205px}
 .eh-act,.bh-buy{margin-top:14px}
-.eh-k,.bh-k,.gh-k,.card .kicker,.nf-k,.fr .kicker{font:750 .78rem/1.4 var(--sans);letter-spacing:.095em;text-transform:uppercase}
-.card .kicker,.nf-k,.fr .kicker{color:var(--accent);filter:none}
+.eh-k,.bh-k,.gh-k,.card .kicker,.nf-k,.fr .kicker{font:700 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.card .kicker,.nf-k,.fr .kicker{color:#206443;filter:none}
 .nf-fig{border-radius:8px;border-color:var(--stone)}
 .fr{padding-block:22px}
 .fr h1,.xw h1{font-size:clamp(2rem,5vw,3.5rem)}
@@ -145,9 +144,7 @@ main.article h2,.ep-body>h2,.ep-body .hub-h,.gidx h2{margin-top:1.25em;border-bo
  .pset h3+.prompt:not(:has(+.prompt)){grid-column:1/-1}
 }
 @media(min-width:1050px){
- .gidx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
- .gidx>:not(.gg){grid-column:1/-1}
- .gidx .gg .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+ .gidx .gg .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(min-width:701px){.xw .grp .gh{top:72px}}
@@ -288,3 +285,15 @@ h1.aif-h1 .w{animation:none!important}
 @media (min-width:780px){.hphone{width:196px;margin-top:76px}}
 @media (max-width:779px){.hphone{margin-bottom:26px}}
 .eh h1,.ph h1{overflow-wrap:anywhere}
+
+/* Type, as on /portfolio/: section headings clearly above card titles, readable line lengths. */
+.gidx .gg h2{font-size:clamp(24px,2.4vw,30px);line-height:1.1}
+.gidx .gg h2 small{font:400 15px/1.4 var(--sans);letter-spacing:0}
+main p{max-width:36em}
+.ph p,.eh p,.bh p,.gh-sub{max-width:60ch}
+.ph.art h1{font-size:clamp(1.85rem,3.3vw,2.75rem);line-height:1.06;max-width:none}
+main.article .cards .card h3{font-size:clamp(20px,1.6vw,22px)}
+main.article>p,main.article>ul li,main.article>ol li{font-size:17px;line-height:1.6}
+main.article>p,main.article>ul,main.article>ol{max-width:36em}
+.ph .promise{max-width:34em}
+.gidx a.card,.article a.card{border-radius:0}
