@@ -54,6 +54,11 @@ AI as a tutor, not an answer machine. Study plans that survive a bad week, revis
 - Does it help in articleship too? Yes. Part 3 covers vouching, ledger scrutiny, Excel and Tally exports, bank, 26AS/AIS and GSTR-2B reconciliations, and working papers.
 - Do I need a paid plan? Claude Code needs a paid Claude plan. Chapter 2 shows what you can do on the free app and how to set up on a student budget.
 
+## Free course
+
+- [Learn AI for Any Job, from First Task to First Agent](https://aiforseries.github.io/learn/): A free, practical course for anyone in any job: use AI on your own work from lesson one, then build your first AI agent. 14 short lessons in two tracks.
+- [Lesson 1: Hand Over Your First Task to AI](https://aiforseries.github.io/learn/ai-for-your-job/01-hand-over-your-first-task.html): Give one real task from your week to a free AI app with a four-part brief, check the result, and keep the brief to reuse.
+
 ## Free guides
 
 - [Duplicate Payment Testing with AI: Full AP Population](https://aiforseries.github.io/guides/duplicate-payment-testing-with-ai.html): Test every AP invoice for duplicate payments and three-way match exceptions with AI, without uploading the ledger. Prompts, checks and limits.
